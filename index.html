@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEDENAR - Control de Consumo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💡 Estimador de Consumo CEDENAR (Estrato 2)</h1>
+        <p class="instruccion">Ingresa la lectura actual de tu medidor para estimar el costo de la energía.</p>
+        
+        <div class="datos-base">
+            <p><strong>Lectura Anterior (Base):</strong> <span id="lectura-anterior">40631</span></p>
+            <p><strong>Costo por kWh (CU):</strong> $<span id="costo-kwh">970.42</span></p>
+            <p><strong>Subsidio (42.41%):</strong> Aplicado a consumo hasta 130 kWh.</p>
+        </div>
+
+        <div class="input-group">
+            <label for="lecturaActual">Lectura Actual del Medidor (Solo números):</label>
+            <input type="number" id="lecturaActual" placeholder="Ej: 40800" min="40632" required>
+        </div>
+        
+        <button onclick="calcularConsumo()">Calcular Estimación</button>
+        
+        <a href="reportes.html" class="btn-ver-reportes">Ver Historial de Consumo 📈</a>
+        <div id="guardar-seccion" class="guardar-seccion">
+            <h3>Guardar Registro</h3>
+            <button onclick="guardarRegistro('diario')" class="btn-guardar-diario">💾 Guardar Estimación Diaria</button>
+            
+            <div class="guardar-factura-group">
+                <input type="text" id="nombreFactura" placeholder="Nombre de la Factura (Ej: Octubre 2025)">
+                <button onclick="guardarRegistro('factura')" class="btn-guardar-factura">📄 Guardar como Factura Mensual</button>
+            </div>
+            <p id="mensaje-guardado" class="mensaje-guardado"></p>
+        </div>
+        
+        <div id="resultado" class="resultado">
+            <h2>Resultados de la Estimación</h2>
+            <p><strong>Consumo Total (kWh):</strong> <span id="consumo-estimado">0</span> kWh</p>
+            
+            <p><strong>Excedente sin subsidio (kWh):</strong> <span id="excedente-kwh">0</span> kWh</p> 
+            <hr>
+            
+            <h3>Costo de Energía Estimado</h3>
+            <p class="total-energia">Costo Energía Bruto (sin subsidio): $<span id="costo-bruto">0.00</span></p>
+            <p class="subsidio-aplicado">Subsidio Aplicado: - $<span id="valor-subsidio">0.00</span></p>
+            <hr>
+
+            <p class="total-a-pagar"><strong>VALOR DE ENERGÍA ESTIMADO A PAGAR:</strong> $<span id="valor-a-pagar">0.00</span></p>
+            <p class="nota">*(No incluye Impuestos, cargos fijos o moras)*</p>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEDENAR - Historial y Reportes</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Historial y Control de Consumo</h1>
+        <p class="instruccion">Visualiza tus estimaciones diarias y tus registros de facturas mensuales.</p>
+        
+        <a href="index.html" class="btn-volver-calculadora">← Volver a la Calculadora</a>
+
+        <button onclick="cargarReportes()" class="btn-cargar-datos">Cargar / Recargar Datos</button>
+        <p id="mensaje-reporte" class="mensaje-guardado"></p>
+
+        <hr>
+
+        <div id="seccion-diaria">
+            <h2>Consumo Diario Detallado</h2>
+            <p>Monitorea tu consumo y excedente (kWh) por día.</p>
+            <table id="tabla-diaria">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Lectura Actual</th>
+                        <th>Consumo Total (kWh)</th>
+                        <th>Excedente (kWh)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+
+        <hr>
+
+        <div id="seccion-mensual">
+            <h2>Control de Facturación Mensual</h2>
+            <p>Compara el costo de tu energía estimada en cada periodo de facturación.</p>
+            <table id="tabla-mensual">
+                <thead>
+                    <tr>
+                        <th>Nombre Factura</th>
+                        <th>Fecha Guardado</th>
+                        <th>Lectura Anterior</th> 
+                        <th>Lectura Actual</th> 
+                        <th>Consumo Total (kWh)</th>
+                        <th>Costo Estimado ($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    
+    <script src="reportes.js"></script>
+</body>
+</html>
